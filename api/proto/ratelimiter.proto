@@ -1,0 +1,57 @@
+syntax = "proto3";
+
+package ratelimiter;
+
+option go_package = "github.com/srayansh/ratelimiter/api/proto;proto";
+
+service RateLimiter {
+  rpc CheckRateLimit(CheckRateLimitRequest) returns (CheckRateLimitResponse);
+  rpc GetLimitInfo(GetLimitInfoRequest) returns (GetLimitInfoResponse);
+  rpc ResetLimit(ResetLimitRequest) returns (ResetLimitResponse);
+}
+
+enum AlgorithmType {
+  TOKEN_BUCKET = 0;
+  SLIDING_WINDOW = 1;
+  LEAKY_BUCKET = 2;
+  FIXED_WINDOW = 3;
+}
+
+message CheckRateLimitRequest {
+  string key = 1;
+  string namespace = 2;
+  int64 tokens = 3;
+  AlgorithmType algorithm = 4;
+  int64 max_requests = 5;
+  int64 window_seconds = 6;
+  double rate = 7;
+  int64 capacity = 8;
+}
+
+message CheckRateLimitResponse {
+  bool allowed = 1;
+  int64 remaining = 2;
+  int64 reset_after = 3;
+  int64 retry_after = 4;
+}
+
+message GetLimitInfoRequest {
+  string key = 1;
+  string namespace = 2;
+  AlgorithmType algorithm = 3;
+}
+
+message GetLimitInfoResponse {
+  int64 remaining = 1;
+  int64 limit = 2;
+}
+
+message ResetLimitRequest {
+  string key = 1;
+  string namespace = 2;
+  AlgorithmType algorithm = 3;
+}
+
+message ResetLimitResponse {
+  bool success = 1;
+}
