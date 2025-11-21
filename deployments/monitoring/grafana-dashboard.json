@@ -1,0 +1,57 @@
+{
+  "dashboard": {
+    "title": "RateLimiter Metrics",
+    "panels": [
+      {
+        "id": 1,
+        "title": "Request Rate",
+        "targets": [
+          {
+            "expr": "rate(ratelimiter_requests_total[5m])"
+          }
+        ],
+        "type": "graph"
+      },
+      {
+        "id": 2,
+        "title": "Allowed vs Rejected",
+        "targets": [
+          {
+            "expr": "rate(ratelimiter_requests_allowed_total[5m])",
+            "legendFormat": "Allowed"
+          },
+          {
+            "expr": "rate(ratelimiter_requests_rejected_total[5m])",
+            "legendFormat": "Rejected"
+          }
+        ],
+        "type": "graph"
+      },
+      {
+        "id": 3,
+        "title": "Request Duration",
+        "targets": [
+          {
+            "expr": "histogram_quantile(0.99, rate(ratelimiter_request_duration_seconds_bucket[5m]))",
+            "legendFormat": "p99"
+          },
+          {
+            "expr": "histogram_quantile(0.95, rate(ratelimiter_request_duration_seconds_bucket[5m]))",
+            "legendFormat": "p95"
+          }
+        ],
+        "type": "graph"
+      },
+      {
+        "id": 4,
+        "title": "Redis Operations",
+        "targets": [
+          {
+            "expr": "rate(ratelimiter_redis_operations_total[5m])"
+          }
+        ],
+        "type": "graph"
+      }
+    ]
+  }
+}
