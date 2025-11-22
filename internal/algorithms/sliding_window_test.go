@@ -5,6 +5,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/srayansh/ratelimiter/internal/storage"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -30,7 +31,7 @@ func TestSlidingWindowAllow(t *testing.T) {
 }
 
 func BenchmarkSlidingWindow(b *testing.B) {
-	store, err := NewRedisStorage("localhost:6379", "", 0)
+	store, err := storage.NewRedisStorage("localhost:6379", "", 0)
 	if err != nil {
 		b.Skipf("Redis not available: %v", err)
 	}
